@@ -33,7 +33,7 @@ export default function Header() {
       <div className="container mx-auto px-6 flex items-center justify-between">
         <a href="#" className="text-2xl font-bold tracking-tighter font-display">
           <span className="text-white">SCAN</span>
-          <span className="text-[#00f3ff]">IQ</span>
+          <span className="text-[#00f3ff]">EX</span>
         </a>
 
         {/* Desktop Menu */}

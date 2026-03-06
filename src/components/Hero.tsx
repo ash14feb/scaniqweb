@@ -31,10 +31,10 @@ export default function Hero() {
             key={currentImage}
             src={images[currentImage]}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.6 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1 }}
-            alt="ScanIQ Hero Background"
+            alt="SCANEX Hero Background"
             className="absolute inset-0 w-full h-full object-cover"
           />
         </AnimatePresence>
@@ -53,7 +53,7 @@ export default function Hero() {
             <span className="text-sm font-medium text-gray-300">The Future of Arcade Tech</span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight font-display">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight font-display">
             The World’s First <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] via-white to-[#bc13fe] neon-text-blue">
               Magic Eye Sense
@@ -61,7 +61,7 @@ export default function Hero() {
             Card Reader
           </h1>
           
-          <p className="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
             Save <span className="text-[#00f3ff] font-bold">₹1 Lakh</span> in RFID Card Costs with our revolutionary cardless technology.
           </p>
 

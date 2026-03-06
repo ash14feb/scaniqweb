@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <a href="#" className="text-2xl font-bold tracking-tighter font-display mb-6 block">
               <span className="text-white">SCAN</span>
-              <span className="text-[#00f3ff]">IQ</span>
+              <span className="text-[#00f3ff]">EX</span>
             </a>
             <p className="text-gray-400 mb-6 leading-relaxed">
               Revolutionizing the arcade industry with cutting-edge cashless solutions and Magic Eye technology.
@@ -53,7 +53,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-[#00f3ff] shrink-0" />
-                <span>info@scaniq.in</span>
+                <span>info@scanex.in</span>
               </li>
             </ul>
           </div>
@@ -78,7 +78,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
-          <p>&copy; 2026 ScanIQ Cashless Systems. All rights reserved.</p>
+          <p>&copy; 2026 SCANEX Cashless Systems. All rights reserved.</p>
         </div>
       </div>
     </footer>

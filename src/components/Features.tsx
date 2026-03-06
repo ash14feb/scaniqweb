@@ -4,9 +4,7 @@ import {
   Wifi, 
   Ticket, 
   Palette, 
-  Smartphone, 
   Scan, 
-  Link, 
   Zap 
 } from 'lucide-react';
 
@@ -37,19 +35,9 @@ const features = [
     description: "LED color coding for age restriction, promotions, ticket mode, and operational status."
   },
   {
-    icon: <Smartphone className="w-8 h-8 text-[#bc13fe]" />,
-    title: "Touchscreen",
-    description: "Full 2.8” HD color touch screen with auto orientation and smooth UI transitions."
-  },
-  {
     icon: <Scan className="w-8 h-8 text-[#00f3ff]" />,
     title: "RFID Sensor",
     description: "Advanced RFID sensor with ultra-fast read capability."
-  },
-  {
-    icon: <Link className="w-8 h-8 text-[#bc13fe]" />,
-    title: "UCL Compatibility",
-    description: "Universal Card Link (UCL) compatibility across all ScanIQ models."
   }
 ];
 

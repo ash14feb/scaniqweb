@@ -37,7 +37,7 @@ export default function WhyUs() {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Why Choose <span className="text-[#00f3ff]">ScanIQ?</span>
+            Why Choose <span className="text-[#00f3ff]">SCANEX?</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
             We deliver measurable results and cutting-edge innovation for your business.

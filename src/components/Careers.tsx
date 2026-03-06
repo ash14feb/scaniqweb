@@ -112,7 +112,7 @@ export default function Careers() {
                     <div>
                       <p className="text-sm font-bold text-white">Email Application</p>
                       <p className="text-sm text-gray-400 mt-1">
-                        Share your resume to <a href={`mailto:careers@scaniqcardless.com?subject=Application for ${selectedJob.title} (${selectedJob.id})`} className="text-[#00f3ff] hover:underline">careers@scaniqcardless.com</a> with Job Code <strong>{selectedJob.id}</strong> in the subject line.
+                        Share your resume to <a href={`mailto:careers@scanexcardless.com?subject=Application for ${selectedJob.title} (${selectedJob.id})`} className="text-[#00f3ff] hover:underline">careers@scanexcardless.com</a> with Job Code <strong>{selectedJob.id}</strong> in the subject line.
                       </p>
                     </div>
                   </div>

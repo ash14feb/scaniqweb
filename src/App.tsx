@@ -1,5 +1,6 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
+import WhyCardless from './components/WhyCardless';
 import Features from './components/Features';
 import Products from './components/Products';
 import WhyUs from './components/WhyUs';
@@ -15,6 +16,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <WhyCardless />
         <Features />
         <Products />
         <WhyUs />

@@ -4,7 +4,7 @@ import { ArrowRight, X, Check } from 'lucide-react';
 
 const products = [
   {
-    name: "ScanIQ MagicEye Reader",
+    name: "SCANEX MagicEye Reader",
     image: "https://i.ibb.co/rGncy7CM/Whats-App-Image-2026-03-04-at-12-00-14-AM.jpg",
     description: "The flagship reader with Magic Eye technology for cardless operation.",
     color: "from-[#00f3ff] to-[#00f3ff]/50",
@@ -18,7 +18,7 @@ const products = [
     ]
   },
   {
-    name: "Scan IQ Smart",
+    name: "SCANEX Smart",
     image: "https://i.ibb.co/mrCQmVxf/Scan-IQMINI.png",
     description: "Compact, powerful, and perfect for smaller arcade cabinets.",
     color: "from-[#bc13fe] to-[#bc13fe]/50",
@@ -32,7 +32,7 @@ const products = [
     ]
   },
   {
-    name: "Scan IQ Mini",
+    name: "SCANEX Mini",
     image: "https://i.ibb.co/GfvPv6TR/Scaniq-Mini.jpg",
     description: "Complete point-of-sale solution for seamless arcade management.",
     color: "from-[#00f3ff] to-[#bc13fe]",
