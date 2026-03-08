@@ -22,10 +22,9 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
-      {/* Background Image Slider */}
+    <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden bg-[#0f0f1a]">
+      {/* Full Width Image Slider */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f1a]/30 via-[#0f0f1a]/60 to-[#0f0f1a] z-10" />
         <AnimatePresence mode="wait">
           <motion.img
             key={currentImage}
@@ -38,6 +37,9 @@ export default function Hero() {
             className="absolute inset-0 w-full h-full object-cover"
           />
         </AnimatePresence>
+        
+        {/* Subtle Overlay for text readability */}
+        <div className="absolute inset-0 bg-black/50 z-10" />
       </div>
 
       {/* Content */}
@@ -48,12 +50,12 @@ export default function Hero() {
           transition={{ duration: 0.8 }}
           className="max-w-4xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-8">
             <Sparkles className="w-4 h-4 text-[#00f3ff]" />
-            <span className="text-sm font-medium text-gray-300">The Future of Arcade Tech</span>
+            <span className="text-sm font-medium text-white">The Future of Arcade Tech</span>
           </div>
           
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight font-display">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight font-display text-white drop-shadow-lg">
             The World’s First <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] via-white to-[#bc13fe] neon-text-blue">
               Magic Eye Sense
@@ -61,7 +63,7 @@ export default function Hero() {
             Card Reader
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-gray-100 mb-10 max-w-2xl mx-auto drop-shadow-md">
             Save <span className="text-[#00f3ff] font-bold">₹1 Lakh</span> in RFID Card Costs with our revolutionary cardless technology.
           </p>
 
@@ -74,7 +76,7 @@ export default function Hero() {
             </button>
             <button 
               onClick={handleWhatsApp}
-              className="px-8 py-4 bg-transparent border border-white/20 text-white font-bold rounded-full hover:bg-white/10 transition-all backdrop-blur-sm"
+              className="px-8 py-4 bg-black/30 border border-white/30 text-white font-bold rounded-full hover:bg-white/10 transition-all backdrop-blur-sm"
             >
               Become a Partner
             </button>
@@ -82,16 +84,18 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-xs text-gray-400 uppercase tracking-widest">Scroll to Explore</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-[#00f3ff] to-transparent" />
-      </motion.div>
+      {/* Slider Indicators */}
+      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex gap-2 z-30">
+        {images.map((_, idx) => (
+            <button
+                key={idx}
+                onClick={() => setCurrentImage(idx)}
+                className={`w-2 h-2 rounded-full transition-all ${
+                    idx === currentImage ? "bg-[#00f3ff] w-8" : "bg-white/50"
+                }`}
+            />
+        ))}
+      </div>
     </section>
   );
 }
