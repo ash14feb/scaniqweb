@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { buildWhatsAppUrl } from '../lib/constants';
 
 const navItems = [
-  { name: 'ARCADE CARD READERS', href: '#products' },
-  { name: 'MOBILE APP', href: '#mobile-app' },
+  { name: 'Card Readers', href: '#products' },
+  { name: 'Mobile App', href: '#mobile-app' },
   { name: 'POS', href: '#pos' },
-  { name: 'SERVICES', href: '#services' },
-  { name: 'CAREERS', href: '#careers' },
+  { name: 'Services', href: '#services' },
+  { name: 'Careers', href: '#careers' },
 ];
 
 export default function Header() {
@@ -17,74 +17,102 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const demoHref = buildWhatsAppUrl(
+    'Hello SCANEX team, I would like to request a demo of your MagicEye cashless arcade system.'
+  );
+
   return (
     <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isScrolled ? 'bg-[#0f0f1a]/80 backdrop-blur-md border-b border-white/10 py-4' : 'bg-transparent py-6'
-      )}
+      className={`fixed top-0 left-0 right-0 z-50 h-[72px] transition-colors duration-200 bg-white/95 backdrop-blur-xl border-b ${
+        isScrolled ? 'border-slate-200 shadow-[0_1px_12px_rgba(15,23,42,0.05)]' : 'border-slate-200/70'
+      }`}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="text-2xl font-bold tracking-tighter font-display">
-          <span className="text-white">SCAN</span>
-          <span className="text-[#00f3ff]">EX</span>
+      <div className="max-w-[1280px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-8">
+        {/* Zone 1: Single text element wordmark */}
+        <a
+          href="#top"
+          aria-label="SCANEX Cashless Systems Home"
+          className="font-display text-xl md:text-[22px] font-bold tracking-[0.08em] text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#0284C7] transition-colors duration-200"
+        >
+          SCAN<span className="text-[#0284C7]">EX</span>
         </a>
 
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center space-x-8">
+        {/* Zone 2: 5 concise single-line navigation links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="text-sm font-medium text-gray-300 hover:text-[#00f3ff] transition-colors relative group"
+              className="relative py-1 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors duration-200 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#0284C7] after:transition-all after:duration-200 hover:after:w-full"
             >
               {item.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00f3ff] transition-all group-hover:w-full" />
             </a>
           ))}
-          <button className="px-5 py-2 bg-gradient-to-r from-[#00f3ff] to-[#bc13fe] rounded-full text-white font-semibold text-sm hover:shadow-[0_0_15px_rgba(188,19,254,0.5)] transition-all transform hover:scale-105">
-            Get Started
-          </button>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Zone 3: 1 primary action */}
+        <div className="hidden md:flex items-center shrink-0">
+          <a
+            href={demoHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors duration-200 whitespace-nowrap shrink-0"
+          >
+            Request Demo
+          </a>
+        </div>
+
+        {/* Mobile menu button */}
         <button
-          className="md:hidden text-white"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          type="button"
+          aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMobileMenuOpen}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#0F172A] hover:bg-slate-100 transition-colors"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         >
-          {isMobileMenuOpen ? <X /> : <Menu />}
+          {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 right-0 bg-[#0f0f1a] border-b border-white/10 p-6 md:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden bg-white/98 backdrop-blur-xl border-b border-slate-200 px-6 py-6 shadow-lg"
           >
-            <nav className="flex flex-col space-y-4">
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-gray-300 hover:text-[#00f3ff] font-medium"
                   onClick={() => setIsMobileMenuOpen(false)}
+                  className="py-3 text-base font-medium text-[#475569] hover:text-[#0F172A] border-b border-slate-100 last:border-b-0 transition-colors"
                 >
                   {item.name}
                 </a>
               ))}
-              <button className="w-full py-3 bg-gradient-to-r from-[#00f3ff] to-[#bc13fe] rounded-lg text-white font-bold">
-                Get Started
-              </button>
+              <div className="pt-4">
+                <a
+                  href={demoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-center w-full py-3 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors"
+                >
+                  Request Demo
+                </a>
+              </div>
             </nav>
           </motion.div>
         )}

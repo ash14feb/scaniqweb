@@ -1,86 +1,117 @@
-import { motion } from 'motion/react';
-import { 
-  Eye, 
-  Wifi, 
-  Ticket, 
-  Palette, 
-  Scan, 
-  Zap 
-} from 'lucide-react';
+import { Eye, Zap, Wifi, Ticket, Palette, Scan } from 'lucide-react';
 
 const features = [
   {
-    icon: <Eye className="w-8 h-8 text-[#00f3ff]" />,
-    title: "Magic Eye Technology",
-    description: "World’s first intelligent Magic Eye Sense technology that eliminates traditional RFID dependency."
+    number: '01',
+    icon: Eye,
+    title: 'Magic Eye Technology',
+    description:
+      'World’s first intelligent Magic Eye Sense optical technology that eliminates ongoing dependency on physical RFID cards across high-traffic gaming floors.',
+    featured: true,
   },
   {
-    icon: <Zap className="w-8 h-8 text-[#bc13fe]" />,
-    title: "Cardless Offline Gameplay",
-    description: "World’s first ever offline cardless arcade system. Operate seamlessly without internet."
+    number: '02',
+    icon: Zap,
+    title: 'Cardless Offline Gameplay',
+    description:
+      'Engineered to operate seamlessly without an active internet connection. Keep mall basements and busy weekend peaks running with automatic cloud sync when online.',
+    featured: true,
   },
   {
-    icon: <Wifi className="w-8 h-8 text-[#00f3ff]" />,
-    title: "Wireless",
-    description: "Wireless card reader with optional single head magnetic swipe technology."
+    number: '03',
+    icon: Wifi,
+    title: 'Wireless Connectivity',
+    description:
+      'Wireless card reader architecture with optional single-head magnetic swipe compatibility for effortless retrofitting.',
+    featured: false,
   },
   {
-    icon: <Ticket className="w-8 h-8 text-[#bc13fe]" />,
-    title: "e-Tickets",
-    description: "Smart ticket counting animation with programmable flashing lights for enhanced engagement."
+    number: '04',
+    icon: Ticket,
+    title: 'e-Tickets',
+    description:
+      'Smart digital ticket counting animation with programmable flashing light feedback for stronger player engagement.',
+    featured: false,
   },
   {
-    icon: <Palette className="w-8 h-8 text-[#00f3ff]" />,
-    title: "Color Code System",
-    description: "LED color coding for age restriction, promotions, ticket mode, and operational status."
+    number: '05',
+    icon: Palette,
+    title: 'Color Code System',
+    description:
+      'Dedicated LED color coding for age restrictions, active promotions, ticket payout mode, and live cabinet status.',
+    featured: false,
   },
   {
-    icon: <Scan className="w-8 h-8 text-[#00f3ff]" />,
-    title: "RFID Sensor",
-    description: "Advanced RFID sensor with ultra-fast read capability."
-  }
+    number: '06',
+    icon: Scan,
+    title: 'RFID Sensor',
+    description:
+      'Precision high-speed RFID reader module for instant hybrid card detection whenever legacy player cards are presented.',
+    featured: false,
+  },
 ];
 
 export default function Features() {
   return (
-    <section className="py-24 bg-[#0f0f1a] relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#00f3ff]/5 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#bc13fe]/5 rounded-full blur-[100px]" />
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Revolutionizing <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00f3ff] to-[#bc13fe]">Arcade Automation</span>
+    <section
+      id="innovations"
+      aria-labelledby="innovations-heading"
+      className="py-20 md:py-28 bg-white border-b border-slate-200"
+    >
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="max-w-[620px] mb-12 md:mb-14">
+          <p className="text-sm font-medium text-[#0284C7] mb-3">
+            Core Engineering
+          </p>
+          <h2
+            id="innovations-heading"
+            className="font-display text-3xl md:text-[42px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A] mb-4"
+          >
+            Revolutionizing Arcade Automation
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Experience the next generation of arcade management with our cutting-edge features.
+          <p className="text-base text-[#475569] leading-relaxed">
+            Built from the ground up to remove recurring card expenses, downtime risks, and slow counter queues.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-[#00f3ff]/50 hover:bg-white/10 transition-all group backdrop-blur-sm"
-            >
-              <div className="mb-4 p-3 bg-white/5 rounded-xl w-fit group-hover:scale-110 transition-transform duration-300">
-                {feature.icon}
+        {/* Asymmetric Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <div
+                key={feature.number}
+                className={`rounded-2xl bg-[#F5F7FA] border border-slate-200 hover:border-slate-300 transition-colors duration-200 flex flex-col justify-between ${
+                  feature.featured
+                    ? 'lg:col-span-2 p-8 md:p-9 min-h-[240px]'
+                    : 'lg:col-span-1 p-7 min-h-[220px]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-4 mb-8">
+                  <span className="font-mono tabular-nums text-xs font-medium text-[#64748B]">
+                    {feature.number}.
+                  </span>
+                  <Icon
+                    className={`${feature.featured ? 'w-6 h-6' : 'w-5 h-5'} text-[#0284C7]`}
+                    strokeWidth={1.7}
+                  />
+                </div>
+
+                <div>
+                  <h3
+                    className={`font-display font-semibold text-[#0F172A] mb-2.5 ${
+                      feature.featured ? 'text-xl md:text-2xl' : 'text-lg'
+                    }`}
+                  >
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-[#475569] leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-3 font-display group-hover:text-[#00f3ff] transition-colors">
-                {feature.title}
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

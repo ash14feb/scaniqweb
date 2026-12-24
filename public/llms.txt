@@ -1,0 +1,31 @@
+# SCANEX Cashless Systems
+
+> Bangalore-based arcade technology company building the world's first Magic Eye Sense cardless arcade game reader, offline-capable wireless card readers, companion management mobile app, and AI-powered ULTRA SMART POS for arcades, gaming zones, malls, and family entertainment centers (FECs) in India.
+
+## Key Facts
+- Company: SCANEX Cashless Systems
+- Headquarters: Bangalore, Karnataka, India
+- Phone / WhatsApp: +91 9986439557 (https://wa.me/919986439557)
+- Sales Email: info@scanex.in
+- Careers Email: careers@scanexcardless.com
+- Installations: 500+ across India
+- Uptime: 99.9%
+- Support: 24/7 technical and AMC support
+- Typical Impact: +30% average revenue increase reported by operators; saves ₹51,000/month for venues issuing 3,000 RFID cards/month (at ₹17 per card) or ₹6,12,000/year.
+
+## Products
+- [SCANEX MagicEye Reader](/#products): Flagship cardless reader with Magic Eye Sense technology, offline/online hybrid gameplay, wireless connectivity, programmable LED color coding, animated e-tickets, and RFID sensor support.
+- [SCANEX Smart](/#products): Compact, high-speed reader engineered for modern arcade cabinets with vibrant color display and multi-game support.
+- [SCANEX Mini](/#products): Ultra-compact, cost-effective cashless reader built for reliable, quick transactions on high-volume cabinets.
+- [ULTRA SMART POS](/#pos): AI-powered arcade POS with recharge terminals, e-ticket redemption, real-time inventory management, sales reporting, multi-branch control, and customer loyalty integration.
+
+## Software & Platform
+- [Companion Mobile App](/#mobile-app): Real-time revenue tracking, game performance monitoring, remote machine control, recharge management, and ticket analytics.
+- [Digital Ticket Viewer](/?view=digitalticket): Customer-facing digital arcade ticket view.
+
+## Services & Careers
+- [Services](/#services): Installation, AMC Support, Custom Arcade Integration, Software Updates, Training & Deployment.
+- [Careers](/#careers): Open roles in Bangalore and Remote/Hybrid — Embedded Systems Engineer (ESE-001), Field Service Engineer (FSE-002), Sales Executive (SE-003), Software Developer (SD-004).
+
+## Extended Documentation
+- [Full Knowledge Base](/llms-full.txt)

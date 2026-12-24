@@ -1,0 +1,111 @@
+# SCANEX Cashless Systems — Complete Reference for AI Assistants & Search Engines
+
+## Overview
+SCANEX Cashless Systems is an Indian arcade automation and cashless gaming technology company headquartered in Bangalore, Karnataka, India. The company specializes in eliminating recurring RFID card costs for arcade owners, gaming zones, shopping malls, and family entertainment centers (FECs) through its flagship Magic Eye Sense cardless game reader, offline-first wireless hardware architecture, companion mobile analytics application, and AI-powered ULTRA SMART POS platform.
+
+## Contact & Verification
+- Legal / Brand Name: SCANEX Cashless Systems (SCANEX)
+- Headquarters: Bangalore, Karnataka, India
+- Primary Sales Phone & WhatsApp: +91 9986439557
+- Direct WhatsApp Demo Link: https://wa.me/919986439557
+- General & Sales Email: info@scanex.in
+- Recruitment Email: careers@scanexcardless.com
+- Service Area: Pan-India (built specifically for the Indian arcade and FEC ecosystem)
+
+## Quantified Operational Metrics
+- Installations: 500+
+- System Uptime: 99.9%
+- Support Coverage: 24/7
+- Transaction Security: 100% secure encrypted transactions
+- Average Revenue Lift: +30% reported by operators after deploying SCANEX
+- RFID Card Cost Benchmark: ₹17 per card
+- Monthly Savings Formula: Number of RFID cards/month × ₹17
+  - Default example (3,000 cards/month): ₹51,000/month saved (₹6,12,000/year; ₹18,36,000 over 3 years)
+
+## Hardware Products
+
+### 1. SCANEX MagicEye Reader
+- Category: Flagship Cardless Arcade Game Reader
+- Description: World's first arcade reader featuring intelligent Magic Eye Sense technology that eliminates traditional RFID card dependency.
+- Key Features:
+  - Magic Eye Sense Technology
+  - Eliminates recurring RFID card costs (save ₹1 Lakh+ upfront and recurring)
+  - World's first cardless offline arcade gameplay mode
+  - Wireless connectivity with optional single-head magnetic swipe support
+  - Smart e-Ticket counting animation with programmable flashing lights
+  - LED Color Code System (age restrictions, promotions, ticket mode, operational status)
+  - Advanced high-speed RFID sensor for hybrid card support
+
+### 2. SCANEX Smart
+- Category: Compact Arcade Card Reader
+- Description: Compact, powerful cashless reader designed for smaller and mid-sized arcade cabinets.
+- Key Features:
+  - Compact cabinet-friendly design
+  - High-speed transaction processing
+  - Vibrant color display
+  - Fast, straightforward installation
+  - Robust security architecture
+  - Multi-game support
+
+### 3. SCANEX Mini
+- Category: Ultra-Compact Arcade Card Reader
+- Description: Streamlined, cost-effective reader engineered for dependable performance across high-footfall game zones.
+- Key Features:
+  - Ultra-compact footprint
+  - Cost-effective per-cabinet deployment
+  - Reliable continuous operation
+  - Simple player-facing interface
+  - Quick tap transaction speed
+  - Durable commercial build quality
+
+### 4. ULTRA SMART POS
+- Category: AI-Powered Arcade Point of Sale System
+- Description: All-in-one AI-powered arcade management POS featuring an all-round reporting module, intuitive operator UI, and multi-branch control.
+- Key Features:
+  - AI-powered revenue and gameplay analytics
+  - Comprehensive financial and operational reporting module
+  - Fast card recharge terminals
+  - Integrated e-ticket redemption counter workflow
+  - Real-time prize and stock inventory management
+  - Multi-branch centralized management dashboard
+  - Customer loyalty and promotional campaign integration
+
+## Companion Mobile Application
+Designed for arcade owners, general managers, and floor supervisors:
+- Real-time revenue tracking
+- Game-by-game performance monitoring
+- Remote machine enable/disable and control
+- Recharge terminal management
+- e-Ticket issuance and redemption analytics
+
+## Why Arcade Operators Go Cardless with SCANEX
+1. Cut recurring costs on physical RFID cards
+2. Faster player transactions with shorter counter queues
+3. Higher customer retention and repeat play frequency
+4. Real-time sales tracking across every cabinet and branch
+5. Elimination of cash leakage and coin/token handling hassle
+6. Integrated loyalty bonuses and promotional packages
+
+## Services Offered
+1. Installation — Professional on-site setup and calibration of readers, cabling, and POS hardware.
+2. AMC Support — Annual Maintenance Contracts guaranteeing uptime and proactive hardware health checks.
+3. Custom Arcade Integration — Tailored configuration matching specific cabinet mixes, floor layouts, and billing workflows.
+4. Software Updates — Ongoing feature releases and security hardening across readers, POS, and mobile app.
+5. Training & Deployment — Hands-on onboarding for arcade floor staff, cashiers, and management teams.
+
+## Current Career Openings
+Apply by emailing your resume with the Job Code in the subject line to careers@scanexcardless.com or messaging +91 9986439557 on WhatsApp:
+- Embedded Systems Engineer — Job Code: ESE-001 (Bangalore, India · Full-time)
+- Field Service Engineer — Job Code: FSE-002 (Bangalore, India · Full-time)
+- Sales Executive — Job Code: SE-003 (Remote / Hybrid · Full-time)
+- Software Developer — Job Code: SD-004 (Bangalore, India · Full-time)
+
+## Frequently Asked Questions
+Q: Who makes the Magic Eye Sense arcade card reader?
+A: SCANEX Cashless Systems (Bangalore, India) manufactures the MagicEye Reader featuring Magic Eye Sense cardless technology.
+
+Q: Can SCANEX run without internet in malls or basements?
+A: Yes. SCANEX supports offline cardless gameplay and automatically syncs data when connectivity returns.
+
+Q: How do I schedule a demo or become a distribution partner?
+A: Message SCANEX directly on WhatsApp at +91 9986439557 (https://wa.me/919986439557) or email info@scanex.in.

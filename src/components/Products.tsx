@@ -1,179 +1,296 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, X, Check } from 'lucide-react';
+import ResilientImage from './ResilientImage';
+import { GENERATED_ASSETS, buildWhatsAppUrl } from '../lib/constants';
 
-const products = [
+type ProductCategory = 'all' | 'readers' | 'pos';
+
+interface ProductItem {
+  id: string;
+  name: string;
+  category: Exclude<ProductCategory, 'all'>;
+  categoryLabel: string;
+  image: string;
+  description: string;
+  features: string[];
+}
+
+const products: ProductItem[] = [
   {
-    name: "SCANEX MagicEye Reader",
-    image: "https://i.ibb.co/rGncy7CM/Whats-App-Image-2026-03-04-at-12-00-14-AM.jpg",
-    description: "The flagship reader with Magic Eye technology for cardless operation.",
-    color: "from-[#00f3ff] to-[#00f3ff]/50",
+    id: 'magiceye-reader',
+    name: 'SCANEX MagicEye Reader',
+    category: 'readers',
+    categoryLabel: 'Flagship Card Reader',
+    image: 'https://i.ibb.co/rGncy7CM/Whats-App-Image-2026-03-04-at-12-00-14-AM.jpg',
+    description: 'The flagship reader with Magic Eye Sense technology for offline-capable, cardless arcade gameplay.',
     features: [
-      "Magic Eye Sense Technology",
-      "Eliminates RFID Card Costs",
-      "Cardless Offline Operation",
-      "Wireless Connectivity",
-      "Programmable LED Colors",
-      "Universal Card Link Compatible"
-    ]
+      'Magic Eye Sense Technology',
+      'Eliminates recurring RFID card costs',
+      'Cardless offline gameplay mode',
+      'Wireless connectivity with optional magnetic swipe',
+      'Smart e-ticket counting animation',
+      'Programmable LED color code system',
+      'Fast built-in RFID sensor support',
+    ],
   },
   {
-    name: "SCANEX Smart",
-    image: "https://i.ibb.co/mrCQmVxf/Scan-IQMINI.png",
-    description: "Compact, powerful, and perfect for smaller arcade cabinets.",
-    color: "from-[#bc13fe] to-[#bc13fe]/50",
+    id: 'scanex-smart',
+    name: 'SCANEX Smart',
+    category: 'readers',
+    categoryLabel: 'Compact Card Reader',
+    image: 'https://i.ibb.co/mrCQmVxf/Scan-IQMINI.png',
+    description: 'Compact, fast, and reliable cashless reader tailored for modern and mid-sized arcade cabinets.',
     features: [
-      "Compact Design",
-      "High-Speed Processing",
-      "Vibrant Color Display",
-      "Easy Installation",
-      "Robust Security",
-      "Multi-Game Support"
-    ]
+      'Compact cabinet-friendly enclosure',
+      'High-speed transaction processing',
+      'Vibrant high-contrast color display',
+      'Fast plug-and-play installation',
+      'Encrypted transaction security',
+      'Multi-game tariff support',
+    ],
   },
   {
-    name: "SCANEX Mini",
-    image: "https://i.ibb.co/GfvPv6TR/Scaniq-Mini.jpg",
-    description: "Complete point-of-sale solution for seamless arcade management.",
-    color: "from-[#00f3ff] to-[#bc13fe]",
+    id: 'scanex-mini',
+    name: 'SCANEX Mini',
+    category: 'readers',
+    categoryLabel: 'Entry Card Reader',
+    image: 'https://i.ibb.co/GfvPv6TR/Scaniq-Mini.jpg',
+    description: 'Ultra-compact, cost-effective reader engineered for rapid taps and dependable daily throughput.',
     features: [
-      "Ultra-Compact Footprint",
-      "Cost-Effective Solution",
-      "Reliable Performance",
-      "Simple User Interface",
-      "Quick Transaction Speed",
-      "Durable Build Quality"
-    ]
+      'Ultra-compact cabinet footprint',
+      'Cost-effective per-machine deployment',
+      'Reliable high-footfall performance',
+      'Simple operator & player interface',
+      'Sub-second transaction speed',
+      'Durable commercial housing',
+    ],
   },
   {
-    name: "ULTRA SMART POS",
-    image: "https://i.ibb.co/ksGFFDBb/image.png",
-    description: "AI powered POS includes all round reporting module and lots more and easy to use and best UI of all",
-    color: "from-[#bc13fe] to-[#00f3ff]",
+    id: 'ultra-smart-pos',
+    name: 'ULTRA SMART POS',
+    category: 'pos',
+    categoryLabel: 'AI-Powered POS System',
+    image: 'https://i.ibb.co/ksGFFDBb/image.png',
+    description: 'AI-powered arcade POS featuring an all-round reporting module, intuitive operator UI, and multi-branch control.',
     features: [
-      "AI Powered Analytics",
-      "Comprehensive Reporting Module",
-      "Intuitive User Interface",
-      "Real-time Inventory Tracking",
-      "Multi-Branch Management",
-      "Customer Loyalty Integration"
-    ]
-  }
+      'AI-powered sales and gameplay analytics',
+      'Comprehensive financial reporting module',
+      'Intuitive, fastest-in-class operator UI',
+      'Real-time prize inventory tracking',
+      'Multi-branch centralized management',
+      'Customer loyalty and promotion engine',
+    ],
+  },
+];
+
+const filterTabs: { id: ProductCategory; label: string }[] = [
+  { id: 'all', label: 'All Systems' },
+  { id: 'readers', label: 'Card Readers' },
+  { id: 'pos', label: 'POS Terminals' },
 ];
 
 export default function Products() {
-  const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
+  const [activeFilter, setActiveFilter] = useState<ProductCategory>('all');
+  const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedProduct(null);
+    };
+    if (selectedProduct) {
+      window.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [selectedProduct]);
+
+  const visibleProducts =
+    activeFilter === 'all'
+      ? products
+      : products.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="products" className="py-24 bg-[#0a0a12]">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Our <span className="text-[#bc13fe]">Premium Products</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Hardware designed for reliability, performance, and the future of gaming.
-          </p>
+    <section
+      id="products"
+      aria-labelledby="products-heading"
+      className="py-20 md:py-28 bg-[#F5F7FA] border-b border-slate-200"
+    >
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        {/* Section Header + Interactive Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-14">
+          <div className="max-w-[580px]">
+            <p className="text-sm font-medium text-[#0284C7] mb-3">
+              Hardware & Terminals
+            </p>
+            <h2
+              id="products-heading"
+              className="font-display text-3xl md:text-[42px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A] mb-3"
+            >
+              Our Premium Product Lineup
+            </h2>
+            <p className="text-base text-[#475569]">
+              Engineered in Bangalore for continuous commercial uptime across gaming zones, malls, and family entertainment centers.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter SCANEX hardware"
+            className="inline-flex items-center p-1 rounded-lg bg-white border border-slate-200 self-start md:self-auto"
+          >
+            {filterTabs.map((tab) => {
+              const active = activeFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveFilter(tab.id)}
+                  className={`px-4 py-2 rounded-md text-xs md:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                    active
+                      ? 'bg-[#0F172A] text-white'
+                      : 'text-[#475569] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {products.map((product, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              className="group relative rounded-3xl overflow-hidden bg-[#1a1a2e] border border-white/5 hover:border-[#00f3ff]/30 transition-all duration-500 flex flex-col"
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {visibleProducts.map((product) => (
+            <article
+              key={product.id}
+              className="group rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-all duration-200 overflow-hidden flex flex-col"
             >
-              {/* Image Container */}
-              <div className="h-48 overflow-hidden relative">
-                <div className={`absolute inset-0 bg-gradient-to-t ${product.color} opacity-20 group-hover:opacity-40 transition-opacity z-10`} />
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+              <div className="aspect-[4/3] w-full bg-[#F8FAFC] overflow-hidden border-b border-slate-100 flex items-center justify-center">
+                <ResilientImage
+                  src={product.image}
+                  fallbackSrc={GENERATED_ASSETS.hardwareStudio}
+                  alt={`${product.name} – ${product.categoryLabel}`}
+                  className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>
 
-              {/* Content */}
-              <div className="p-6 relative z-20 flex-1 flex flex-col">
-                <h3 className="text-xl font-bold mb-2 font-display text-white group-hover:text-[#00f3ff] transition-colors">
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="text-xs font-medium text-[#64748B] mb-2">
+                  {product.categoryLabel}
+                </div>
+                <h3 className="font-display text-lg font-semibold text-[#0F172A] mb-2">
                   {product.name}
                 </h3>
-                <p className="text-gray-400 mb-4 text-sm line-clamp-3 flex-1">
+                <p className="text-sm text-[#475569] leading-relaxed mb-6 flex-1">
                   {product.description}
                 </p>
-                
-                <button 
+
+                <button
+                  type="button"
                   onClick={() => setSelectedProduct(product)}
-                  className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white hover:text-[#00f3ff] transition-colors group/btn mt-auto"
+                  className="inline-flex items-center justify-between w-full pt-4 border-t border-slate-100 text-sm font-semibold text-[#0F172A] hover:text-[#0284C7] transition-colors cursor-pointer"
                 >
-                  View Details
-                  <ArrowRight className="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" />
+                  <span>View Details</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
               </div>
-
-              {/* Hover Glow */}
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-[#00f3ff]/20 rounded-3xl pointer-events-none transition-all duration-500" />
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Product Details Modal */}
+      {/* Product Specification Modal */}
       <AnimatePresence>
         {selectedProduct && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+            onClick={() => setSelectedProduct(null)}
+          >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-[#1a1a2e] border border-white/10 rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl"
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 12 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-slate-200 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              <button 
+              <button
+                type="button"
+                aria-label="Close product details"
                 onClick={() => setSelectedProduct(null)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white transition-colors z-10"
+                className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/90 border border-slate-200 text-[#0F172A] hover:bg-slate-100 transition-colors"
               >
-                <X className="w-6 h-6" />
+                <X className="w-5 h-5" />
               </button>
 
               <div className="grid md:grid-cols-2">
-                <div className="h-64 md:h-auto relative">
-                  <div className={`absolute inset-0 bg-gradient-to-t ${selectedProduct.color} opacity-20 z-10`} />
-                  <img 
-                    src={selectedProduct.image} 
+                <div className="bg-[#F8FAFC] min-h-[260px] md:min-h-full flex items-center justify-center p-6 border-b md:border-b-0 md:border-r border-slate-200">
+                  <ResilientImage
+                    src={selectedProduct.image}
+                    fallbackSrc={GENERATED_ASSETS.hardwareStudio}
                     alt={selectedProduct.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full max-h-[380px] object-contain"
                   />
                 </div>
-                
-                <div className="p-8">
-                  <h3 className="text-3xl font-bold mb-4 font-display text-white">
-                    {selectedProduct.name}
-                  </h3>
-                  <p className="text-gray-300 mb-8 text-lg">
-                    {selectedProduct.description}
-                  </p>
-                  
-                  <h4 className="text-lg font-bold mb-4 text-[#00f3ff] uppercase tracking-wider">Key Features</h4>
-                  <ul className="space-y-3">
-                    {selectedProduct.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3 text-gray-300">
-                        <div className="mt-1 p-1 rounded-full bg-[#00f3ff]/10 text-[#00f3ff]">
-                          <Check className="w-3 h-3" />
-                        </div>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
 
-                  <div className="mt-8 pt-8 border-t border-white/10">
-                    <button 
-                      onClick={() => window.open('https://wa.me/919986439557', '_blank')}
-                      className="w-full py-4 bg-gradient-to-r from-[#00f3ff] to-[#bc13fe] rounded-xl text-white font-bold text-lg hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] transition-all transform hover:scale-[1.02]"
+                <div className="p-7 md:p-9 flex flex-col justify-between">
+                  <div>
+                    <div className="text-xs font-medium text-[#0284C7] mb-2">
+                      {selectedProduct.categoryLabel}
+                    </div>
+                    <h3
+                      id="product-modal-title"
+                      className="font-display text-2xl md:text-3xl font-semibold text-[#0F172A] mb-3"
                     >
-                      Enquire Now
+                      {selectedProduct.name}
+                    </h3>
+                    <p className="text-sm md:text-[15px] text-[#475569] leading-relaxed mb-7">
+                      {selectedProduct.description}
+                    </p>
+
+                    <h4 className="text-xs font-semibold text-[#0F172A] mb-3">
+                      Key Specifications & Features
+                    </h4>
+                    <ul className="border-t border-slate-200">
+                      {selectedProduct.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-3 py-2.5 border-b border-slate-200 text-sm text-[#334155]"
+                        >
+                          <Check className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" strokeWidth={2.2} />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Hello SCANEX, I would like pricing and details for ${selectedProduct.name}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-6 rounded-lg bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] transition-colors"
+                    >
+                      Enquire on WhatsApp
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProduct(null)}
+                      className="py-3 px-5 rounded-lg border border-slate-300 text-sm font-medium text-[#334155] hover:bg-slate-50 transition-colors"
+                    >
+                      Close
                     </button>
                   </div>
                 </div>

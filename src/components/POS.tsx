@@ -1,87 +1,119 @@
-import { motion } from 'motion/react';
-import { Monitor, CreditCard, Database, FileText, Layers, Ticket } from 'lucide-react';
+import { CreditCard, Ticket, Database, FileText, Layers, ArrowRight } from 'lucide-react';
+import ResilientImage from './ResilientImage';
+import { GENERATED_ASSETS, buildWhatsAppUrl } from '../lib/constants';
 
-const posFeatures = [
+const posModules = [
   {
-    icon: <CreditCard className="w-10 h-10 text-[#00f3ff]" />,
-    title: "Recharge Terminals",
-    description: "Fast and secure card recharge stations."
+    icon: CreditCard,
+    title: 'Recharge Terminals',
+    description: 'Fast, secure card top-ups, UPI payments, and automated bonus packs.',
   },
   {
-    icon: <Ticket className="w-10 h-10 text-[#bc13fe]" />,
-    title: "Ticket Redemption",
-    description: "Integrated redemption management system."
+    icon: Ticket,
+    title: 'Ticket Redemption Integration',
+    description: 'Unified counter workflow connecting player e-tickets straight to prize checkout.',
   },
   {
-    icon: <Database className="w-10 h-10 text-[#00f3ff]" />,
-    title: "Inventory Management",
-    description: "Track prizes and stock levels in real-time."
+    icon: Database,
+    title: 'Inventory Management',
+    description: 'Monitor prize stock levels, low-stock alerts, and redemption margins live.',
   },
   {
-    icon: <FileText className="w-10 h-10 text-[#bc13fe]" />,
-    title: "Sales Reports",
-    description: "Detailed financial and operational reporting."
+    icon: FileText,
+    title: 'Sales & AI Reports',
+    description: 'Automated daily closures, GST-ready exports, and AI-assisted revenue insights.',
   },
   {
-    icon: <Layers className="w-10 h-10 text-[#00f3ff]" />,
-    title: "Multi-branch Support",
-    description: "Manage multiple locations from a single dashboard."
-  }
+    icon: Layers,
+    title: 'Multi-Branch Support',
+    description: 'Control pricing, staff roles, and reporting across multiple malls from one console.',
+  },
 ];
 
 export default function POS() {
-  return (
-    <section id="pos" className="py-24 bg-[#0f0f1a] relative">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Integrated <span className="text-[#bc13fe]">POS Solution</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            A complete ecosystem for managing your arcade's finances and operations.
-          </p>
-        </div>
+  const quoteHref = buildWhatsAppUrl(
+    'Hello SCANEX, I would like a quote and demo for ULTRA SMART POS for our gaming zone.'
+  );
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {posFeatures.map((feature, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="p-8 rounded-2xl bg-[#1a1a2e] border border-white/5 hover:border-[#bc13fe]/50 hover:bg-[#bc13fe]/5 transition-all group"
-            >
-              <div className="mb-6 p-4 bg-black/30 rounded-xl w-fit group-hover:scale-110 transition-transform duration-300 border border-white/5">
-                {feature.icon}
-              </div>
-              <h3 className="text-xl font-bold mb-3 font-display text-white group-hover:text-[#bc13fe] transition-colors">
-                {feature.title}
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                {feature.description}
+  return (
+    <section
+      id="pos"
+      aria-labelledby="pos-heading"
+      className="py-20 md:py-28 bg-[#F5F7FA] border-b border-slate-200"
+    >
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+          {/* Left: ULTRA SMART POS Visual Stage */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <p className="text-sm font-medium text-[#0284C7] mb-3">
+                ULTRA SMART POS
               </p>
-            </motion.div>
-          ))}
-          
-          {/* CTA Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            viewport={{ once: true }}
-            className="p-8 rounded-2xl bg-gradient-to-br from-[#00f3ff]/10 to-[#bc13fe]/10 border border-white/10 flex flex-col justify-center items-center text-center"
-          >
-            <h3 className="text-2xl font-bold mb-4 font-display text-white">
-              Ready to Upgrade?
-            </h3>
-            <p className="text-gray-400 mb-6">
-              Get a custom quote for your arcade today.
-            </p>
-            <button className="px-6 py-3 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-colors w-full">
-              Contact Sales
-            </button>
-          </motion.div>
+              <h2
+                id="pos-heading"
+                className="font-display text-3xl md:text-[42px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A] mb-4"
+              >
+                Integrated AI-Powered POS Solution
+              </h2>
+              <p className="text-base text-[#475569] leading-relaxed max-w-[54ch] mb-8">
+                A complete financial and redemption command center with an all-round reporting module built to be fast, effortless for cashiers, and crystal clear for owners.
+              </p>
+            </div>
+
+            <div className="aspect-[4/3] w-full rounded-2xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shadow-[0_8px_24px_rgba(15,23,42,0.04)]">
+              <ResilientImage
+                src="https://i.ibb.co/ksGFFDBb/image.png"
+                fallbackSrc={GENERATED_ASSETS.hardwareStudio}
+                alt="SCANEX ULTRA SMART POS AI-powered arcade point of sale system"
+                className="w-full h-full object-contain p-4"
+              />
+            </div>
+          </div>
+
+          {/* Right: Hairline Feature List + Quote CTA */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <ul className="border-t border-slate-200">
+              {posModules.map((module) => {
+                const Icon = module.icon;
+                return (
+                  <li
+                    key={module.title}
+                    className="flex items-start gap-4 py-6 border-b border-slate-200"
+                  >
+                    <Icon className="w-5 h-5 text-[#0284C7] shrink-0 mt-1" strokeWidth={1.7} />
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-[#0F172A] mb-1">
+                        {module.title}
+                      </h3>
+                      <p className="text-sm text-[#475569] leading-relaxed">
+                        {module.description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-8 rounded-2xl bg-white border border-slate-200 p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+              <div>
+                <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+                  Ready to upgrade your counter?
+                </h3>
+                <p className="text-sm text-[#475569] mt-1">
+                  Get a tailored POS and reader quote for your floor size.
+                </p>
+              </div>
+              <a
+                href={quoteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] transition-colors whitespace-nowrap shrink-0"
+              >
+                Contact Sales
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

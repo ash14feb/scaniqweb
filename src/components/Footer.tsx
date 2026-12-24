@@ -1,84 +1,173 @@
-import { Linkedin, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { useState, FormEvent } from 'react';
+import { Linkedin, Instagram, Youtube, Mail, Phone, MapPin, Check } from 'lucide-react';
+import {
+  LOCATION_DISPLAY,
+  PHONE_DISPLAY,
+  SALES_EMAIL,
+  buildWhatsAppUrl,
+} from '../lib/constants';
 
 export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'error' | 'subscribed'>('idle');
+
+  const handleSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setStatus('error');
+      return;
+    }
+    setStatus('subscribed');
+    setEmail('');
+  };
+
   return (
-    <footer className="bg-[#0a0a12] border-t border-white/10 pt-16 pb-8">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
-          {/* Brand Info */}
-          <div>
-            <a href="#" className="text-2xl font-bold tracking-tighter font-display mb-6 block">
-              <span className="text-white">SCAN</span>
-              <span className="text-[#00f3ff]">EX</span>
+    <footer className="bg-[#F5F7FA] border-t border-slate-200 pt-16 pb-10">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-slate-200">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <a
+              href="#top"
+              className="font-display text-2xl font-bold tracking-[0.08em] text-[#0F172A] inline-block mb-4"
+            >
+              SCAN<span className="text-[#0284C7]">EX</span>
             </a>
-            <p className="text-gray-400 mb-6 leading-relaxed">
-              Revolutionizing the arcade industry with cutting-edge cashless solutions and Magic Eye technology.
+            <p className="text-sm text-[#475569] leading-relaxed max-w-[36ch] mb-6">
+              SCANEX Cashless Systems delivers Magic Eye Sense cardless arcade readers, AI-powered POS terminals, and offline-first FEC infrastructure across India.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#00f3ff] hover:text-black transition-all text-gray-400">
-                <Linkedin className="w-5 h-5" />
+            <div className="flex items-center gap-3">
+              <a
+                href={buildWhatsAppUrl('Hello SCANEX, please share your LinkedIn profile and company deck.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SCANEX on LinkedIn"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0284C7] hover:border-slate-300 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-[#bc13fe] hover:text-white transition-all text-gray-400">
-                <Instagram className="w-5 h-5" />
+              <a
+                href={buildWhatsAppUrl('Hello SCANEX, please share your Instagram handle.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SCANEX on Instagram"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0284C7] hover:border-slate-300 transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="p-2 rounded-full bg-white/5 hover:bg-red-600 hover:text-white transition-all text-gray-400">
-                <Youtube className="w-5 h-5" />
+              <a
+                href={buildWhatsAppUrl('Hello SCANEX, please share product demo videos on YouTube.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SCANEX on YouTube"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0284C7] hover:border-slate-300 transition-colors"
+              >
+                <Youtube className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-white font-bold mb-6 font-display">Quick Links</h4>
-            <ul className="space-y-3 text-gray-400">
-              <li><a href="#products" className="hover:text-[#00f3ff] transition-colors">Products</a></li>
-              <li><a href="#mobile-app" className="hover:text-[#00f3ff] transition-colors">Mobile App</a></li>
-              <li><a href="#services" className="hover:text-[#00f3ff] transition-colors">Services</a></li>
-              <li><a href="#careers" className="hover:text-[#00f3ff] transition-colors">Careers</a></li>
+          {/* Navigation Column */}
+          <div className="lg:col-span-2">
+            <h4 className="font-display text-sm font-semibold text-[#0F172A] mb-4">
+              Platform
+            </h4>
+            <ul className="space-y-3 text-sm text-[#475569]">
+              <li><a href="#products" className="hover:text-[#0F172A] transition-colors">Card Readers</a></li>
+              <li><a href="#mobile-app" className="hover:text-[#0F172A] transition-colors">Mobile App</a></li>
+              <li><a href="#pos" className="hover:text-[#0F172A] transition-colors">ULTRA SMART POS</a></li>
+              <li><a href="#services" className="hover:text-[#0F172A] transition-colors">Services</a></li>
+              <li><a href="/?view=digitalticket" className="hover:text-[#0F172A] transition-colors">Digital Ticket</a></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h4 className="text-white font-bold mb-6 font-display">Contact Us</h4>
-            <ul className="space-y-4 text-gray-400">
+          {/* Contact Column */}
+          <div className="lg:col-span-3">
+            <h4 className="font-display text-sm font-semibold text-[#0F172A] mb-4">
+              Contact
+            </h4>
+            <ul className="space-y-3.5 text-sm text-[#475569]">
               <li className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#00f3ff] mt-1 shrink-0" />
-                <span>Bangalore, India</span>
+                <MapPin className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
+                <span>{LOCATION_DISPLAY}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-[#00f3ff] shrink-0" />
-                <span>+91 9986439557</span>
+                <Phone className="w-4 h-4 text-[#0284C7] shrink-0" />
+                <a
+                  href={`tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`}
+                  className="font-mono tabular-nums hover:text-[#0F172A] transition-colors"
+                >
+                  {PHONE_DISPLAY}
+                </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-[#00f3ff] shrink-0" />
-                <span>info@scanex.in</span>
+                <Mail className="w-4 h-4 text-[#0284C7] shrink-0" />
+                <a href={`mailto:${SALES_EMAIL}`} className="hover:text-[#0F172A] transition-colors">
+                  {SALES_EMAIL}
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter (Optional) */}
-          <div>
-            <h4 className="text-white font-bold mb-6 font-display">Stay Updated</h4>
-            <p className="text-gray-400 mb-4 text-sm">
-              Subscribe to our newsletter for the latest updates and offers.
+          {/* Product Updates Column */}
+          <div className="lg:col-span-3">
+            <h4 className="font-display text-sm font-semibold text-[#0F172A] mb-4">
+              Product Updates
+            </h4>
+            <p className="text-sm text-[#475569] mb-4">
+              Receive hardware launch notes and FEC ROI benchmarks.
             </p>
-            <div className="flex gap-2">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white w-full focus:outline-none focus:border-[#00f3ff]"
-              />
-              <button className="bg-[#00f3ff] text-black px-4 py-2 rounded-lg font-bold hover:bg-[#00f3ff]/90 transition-colors">
-                Go
-              </button>
-            </div>
+            <form onSubmit={handleSubscribe} noValidate className="flex flex-col gap-2.5">
+              <div className="flex gap-2">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Work email address
+                </label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
+                  placeholder="you@arcade.com"
+                  className="flex-1 min-w-0 h-10 rounded-lg bg-white border border-slate-300 px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0284C7]"
+                />
+                <button
+                  type="submit"
+                  className="h-10 px-4 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors shrink-0"
+                >
+                  Join
+                </button>
+              </div>
+              {status === 'error' && (
+                <p className="text-xs text-rose-600">
+                  Please enter a valid email address.
+                </p>
+              )}
+              {status === 'subscribed' && (
+                <p className="inline-flex items-center gap-1.5 text-xs text-emerald-700">
+                  <Check className="w-3.5 h-3.5" />
+                  Thanks — you are subscribed for SCANEX updates.
+                </p>
+              )}
+            </form>
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
-          <p>&copy; 2026 SCANEX Cashless Systems. All rights reserved.</p>
+        {/* Bottom Legal Row */}
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-[#64748B]">
+          <p>© 2026 SCANEX Cashless Systems. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a href="#faq" className="hover:text-[#0F172A] transition-colors">FAQ</a>
+            <span aria-hidden="true">·</span>
+            <a href="#careers" className="hover:text-[#0F172A] transition-colors">Careers</a>
+            <span aria-hidden="true">·</span>
+            <a href="/llms.txt" className="hover:text-[#0F172A] transition-colors">LLM Info</a>
+            <span aria-hidden="true">·</span>
+            <a href="/sitemap.xml" className="hover:text-[#0F172A] transition-colors">Sitemap</a>
+          </div>
         </div>
       </div>
     </footer>

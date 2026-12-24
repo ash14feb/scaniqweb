@@ -1,113 +1,199 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { CheckCircle, Calculator, TrendingUp } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
+import { buildWhatsAppUrl } from '../lib/constants';
 
 const benefits = [
-  "Cut Costs on RFID cards",
-  "Faster player transactions",
-  "Higher customer retention",
-  "Real-time sales tracking",
-  "No cash losses, no hassle",
-  "Integrated loyalty and promotions"
+  'Cut recurring costs on physical RFID cards',
+  'Faster player transactions and shorter queues',
+  'Higher customer retention and repeat visits',
+  'Real-time sales tracking across every cabinet',
+  'Zero cash leakage and token handling hassle',
+  'Integrated loyalty bonuses and promotions',
 ];
 
+const presets = [1000, 3000, 5000, 10000];
+const COST_PER_CARD = 17;
+
 export default function WhyCardless() {
-  const [cardsPerMonth, setCardsPerMonth] = useState(3000);
-  const costPerCard = 17;
-  const savings = cardsPerMonth * costPerCard;
+  const [cardsPerMonth, setCardsPerMonth] = useState<number>(3000);
+
+  const safeCards = Number.isFinite(cardsPerMonth) && cardsPerMonth >= 0 ? cardsPerMonth : 0;
+  const monthlySavings = safeCards * COST_PER_CARD;
+  const annualSavings = monthlySavings * 12;
+  const threeYearSavings = annualSavings * 3;
+
+  const claimHref = buildWhatsAppUrl(
+    `Hello SCANEX, our arcade uses roughly ${safeCards.toLocaleString('en-IN')} RFID cards/month. According to your calculator we can save ₹${monthlySavings.toLocaleString('en-IN')}/month (₹${annualSavings.toLocaleString('en-IN')}/year). Please share a demo and quote.`
+  );
 
   return (
-    <section className="py-24 bg-[#0f0f1a] relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00f3ff]/5 rounded-full blur-[100px] pointer-events-none" />
+    <section
+      id="why-cardless"
+      aria-labelledby="why-cardless-heading"
+      className="py-20 md:py-28 bg-white border-b border-slate-200"
+    >
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+          {/* Left Column: Narrative + Benefits */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
+            <div>
+              <p className="text-sm font-medium text-[#0284C7] mb-3">
+                Economics of Cardless Gaming
+              </p>
+              <h2
+                id="why-cardless-heading"
+                className="font-display text-3xl md:text-[42px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0F172A] mb-5"
+              >
+                Why go cardless?
+              </h2>
+              <p className="text-base md:text-lg text-[#475569] leading-relaxed max-w-[54ch] mb-8">
+                Powering your arcade with a modern cashless card system gives you measurable operational control, faster throughput, and higher spend per guest.
+              </p>
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          
-          {/* Content Side */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display">
-              Why go <span className="text-[#00f3ff]">cardless?</span>
-            </h2>
-            <p className="text-xl text-gray-300 mb-8 leading-relaxed">
-              Power your arcade with a card system will give you many benefits.
-            </p>
-
-            <div className="bg-gradient-to-r from-[#00f3ff]/10 to-transparent border-l-4 border-[#00f3ff] p-6 mb-10 rounded-r-xl">
-              <div className="flex items-start gap-4">
-                <TrendingUp className="w-8 h-8 text-[#00f3ff] shrink-0 mt-1" />
-                <div>
-                  <h3 className="text-lg font-bold text-white mb-1">Revenue Boost</h3>
-                  <p className="text-gray-300">
-                    Operators report an average increase in revenue of <span className="text-[#00f3ff] font-bold text-xl">+30%</span> after installing Scanex.
+              {/* Key Revenue Callout */}
+              <div className="rounded-xl bg-[#F5F7FA] border border-slate-200 p-6 mb-10">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                  <div className="font-mono tabular-nums text-4xl font-semibold text-[#0284C7] shrink-0">
+                    +30%
+                  </div>
+                  <p className="text-sm md:text-[15px] text-[#334155] leading-relaxed">
+                    Average increase in revenue reported by arcade operators after installing SCANEX cashless systems.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              {benefits.map((benefit, index) => (
-                <div key={index} className="flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-[#bc13fe] shrink-0" />
-                  <span className="text-gray-300 font-medium">{benefit}</span>
-                </div>
+            {/* Clean Hairline Benefits List */}
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-0 border-t border-slate-200">
+              {benefits.map((benefit) => (
+                <li
+                  key={benefit}
+                  className="flex items-start gap-3 py-4 border-b border-slate-200 text-sm md:text-[15px] text-[#334155]"
+                >
+                  <Check className="w-4 h-4 text-[#0284C7] shrink-0 mt-1" strokeWidth={2.2} />
+                  <span>{benefit}</span>
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </div>
 
-          {/* Calculator Side */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <div className="bg-[#1a1a2e] border border-white/10 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Calculator className="w-32 h-32 text-white" />
-              </div>
+          {/* Right Column: Interactive Cost Saving Calculator */}
+          <div className="lg:col-span-6 flex">
+            <div className="w-full rounded-2xl bg-[#F5F7FA] border border-slate-200 p-7 md:p-10 flex flex-col justify-between">
+              <div>
+                <div className="flex items-baseline justify-between gap-4 mb-2">
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#0F172A]">
+                    Cost Saving Calculator
+                  </h3>
+                  <span className="font-mono tabular-nums text-xs font-medium text-[#64748B] whitespace-nowrap">
+                    ₹17 / card
+                  </span>
+                </div>
+                <p className="text-sm text-[#475569] mb-8">
+                  Enter the number of RFID cards issued every month to estimate your direct hardware cost savings.
+                </p>
 
-              <h3 className="text-2xl font-bold mb-6 font-display text-white relative z-10">
-                Cost Saving Calculator
-              </h3>
-
-              <div className="space-y-6 relative z-10">
-                <div>
-                  <label className="block text-gray-400 text-sm font-bold mb-2 uppercase tracking-wider">
-                    RFID Cards / Month
+                {/* Input + Quick Presets */}
+                <div className="mb-6">
+                  <label
+                    htmlFor="rfid-cards-input"
+                    className="block text-sm font-medium text-[#0F172A] mb-2.5"
+                  >
+                    RFID Cards per Month
                   </label>
                   <input
+                    id="rfid-cards-input"
                     type="number"
+                    min={0}
+                    max={100000}
+                    step={100}
                     value={cardsPerMonth}
-                    onChange={(e) => setCardsPerMonth(Number(e.target.value))}
-                    className="w-full bg-[#0f0f1a] border border-white/20 rounded-xl px-4 py-3 text-white text-lg focus:outline-none focus:border-[#00f3ff] transition-colors"
+                    onChange={(e) => {
+                      const val = e.target.value === '' ? 0 : Math.max(0, parseInt(e.target.value, 10) || 0);
+                      setCardsPerMonth(val);
+                    }}
+                    className="w-full h-12 rounded-lg bg-white border border-slate-300 px-4 font-mono tabular-nums text-xl font-semibold text-[#0F172A] focus:border-[#0284C7] transition-colors"
                   />
-                </div>
 
-                <div className="p-6 bg-gradient-to-br from-[#00f3ff]/20 to-[#bc13fe]/20 rounded-2xl border border-white/10 text-center">
-                  <p className="text-gray-400 text-sm font-bold uppercase tracking-wider mb-2">
-                    Estimated Monthly Savings
-                  </p>
-                  <div className="text-4xl md:text-5xl font-bold text-white font-display">
-                    ₹ {savings.toLocaleString('en-IN')}
+                  <div className="mt-5 mb-3">
+                    <input
+                      type="range"
+                      aria-label="Adjust monthly RFID cards"
+                      min={500}
+                      max={15000}
+                      step={250}
+                      value={Math.min(15000, Math.max(500, safeCards))}
+                      onChange={(e) => setCardsPerMonth(Number(e.target.value))}
+                      className="scanex-slider"
+                    />
                   </div>
-                  <p className="text-xs text-gray-400 mt-2">
-                    Based on average card cost of ₹17
-                  </p>
+
+                  <div className="flex flex-wrap items-center gap-2 mt-4">
+                    {presets.map((preset) => {
+                      const active = safeCards === preset;
+                      return (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => setCardsPerMonth(preset)}
+                          className={`px-3 py-1.5 rounded-md font-mono tabular-nums text-xs font-medium transition-colors duration-150 ${
+                            active
+                              ? 'bg-[#0284C7] text-white'
+                              : 'bg-white border border-slate-200 text-[#475569] hover:border-slate-300 hover:text-[#0F172A]'
+                          }`}
+                        >
+                          {preset.toLocaleString('en-IN')}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <p className="text-center text-gray-500 text-sm">
-                  * Actual savings may vary based on operational scale.
+                {/* Output Summary */}
+                <div className="rounded-xl bg-white border border-slate-200 p-6 mt-6">
+                  <div className="text-xs font-medium text-[#64748B] mb-1">
+                    Estimated Monthly Savings ({safeCards.toLocaleString('en-IN')} × ₹17)
+                  </div>
+                  <div
+                    aria-live="polite"
+                    className="font-mono tabular-nums text-4xl md:text-[44px] font-semibold text-[#0F172A] tracking-[-0.02em]"
+                  >
+                    ₹{monthlySavings.toLocaleString('en-IN')}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6 mt-6 pt-5 border-t border-slate-200">
+                    <div>
+                      <div className="text-xs text-[#64748B]">Annual Savings</div>
+                      <div className="font-mono tabular-nums text-lg font-semibold text-[#0284C7] mt-1">
+                        ₹{annualSavings.toLocaleString('en-IN')}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs text-[#64748B]">3-Year Impact</div>
+                      <div className="font-mono tabular-nums text-lg font-semibold text-[#0F172A] mt-1">
+                        ₹{threeYearSavings.toLocaleString('en-IN')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-col gap-3">
+                <a
+                  href={claimHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors duration-200"
+                >
+                  Claim This Saving on WhatsApp
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <p className="text-xs text-[#64748B] text-center">
+                  Estimated using an industry average RFID card replacement cost of ₹17 per card.
                 </p>
               </div>
             </div>
-          </motion.div>
-
+          </div>
         </div>
       </div>
     </section>
