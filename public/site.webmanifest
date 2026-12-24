@@ -1,0 +1,26 @@
+{
+  "name": "SCANEX Arcade POS Solutions",
+  "short_name": "SCANEX",
+  "description": "Best and most affordable gaming arcade POS card readers in India starting at ₹2,999. SCANEX Mini, GFX, MagicEye, and ULTRA SMART POS.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0E7490",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

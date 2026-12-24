@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SCANEX Favicon">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+  <rect x="6" y="50" width="52" height="4" rx="2" fill="#0E7490" />
+  <rect x="34" y="50" width="24" height="4" rx="2" fill="#E8871E" />
+  <text
+    x="10"
+    y="41"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="800"
+    font-size="29"
+    letter-spacing="-1"
+    fill="#0E7490"
+  >S</text>
+  <text
+    x="31"
+    y="41"
+    font-family="Arial, Helvetica, sans-serif"
+    font-weight="800"
+    font-size="29"
+    letter-spacing="-1"
+    fill="#E8871E"
+  >X</text>
+</svg>
