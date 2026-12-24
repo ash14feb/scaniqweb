@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { buildWhatsAppUrl } from '../lib/constants';
+import { BRAND_LOGO_URL, buildWhatsAppUrl } from '../lib/constants';
 
 const navItems = [
   { name: 'Card Readers', href: '#products' },
@@ -25,7 +25,7 @@ export default function Header() {
   }, []);
 
   const demoHref = buildWhatsAppUrl(
-    'Hello SCANEX team, I would like to request a demo of your MagicEye cashless arcade system.'
+    'Hello SCANEX team, I would like to request a demo of your affordable MagicEye, GFX, and Mini arcade POS readers.'
   );
 
   return (
@@ -35,13 +35,17 @@ export default function Header() {
       }`}
     >
       <div className="max-w-[1280px] mx-auto h-full px-6 md:px-10 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Uploaded SCANEX Brand Logo */}
         <a
           href="#top"
-          aria-label="SCANEX Cashless Systems Home"
-          className="font-display text-xl md:text-[22px] font-bold tracking-[0.08em] text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#0284C7] transition-colors duration-200"
+          aria-label="SCANEX Arcade POS Solutions Home"
+          className="flex items-center whitespace-nowrap shrink-0"
         >
-          SCAN<span className="text-[#0284C7]">EX</span>
+          <img
+            src={BRAND_LOGO_URL}
+            alt="SCANEX Arcade POS Solutions"
+            className="h-9 md:h-10 w-auto object-contain"
+          />
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
@@ -50,7 +54,7 @@ export default function Header() {
             <a
               key={item.name}
               href={item.href}
-              className="relative py-1 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors duration-200 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#0284C7] after:transition-all after:duration-200 hover:after:w-full"
+              className="relative py-1 text-sm font-medium text-[#475569] hover:text-[#0F172A] transition-colors duration-200 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-0 after:bg-[#0E7490] after:transition-all after:duration-200 hover:after:w-full"
             >
               {item.name}
             </a>
@@ -63,7 +67,7 @@ export default function Header() {
             href={demoHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors duration-200 whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0E7490] transition-colors duration-200 whitespace-nowrap shrink-0"
           >
             Request Demo
           </a>
@@ -108,7 +112,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-center w-full py-3 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors"
+                  className="flex items-center justify-center w-full py-3 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0E7490] transition-colors"
                 >
                   Request Demo
                 </a>

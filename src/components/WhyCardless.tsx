@@ -37,7 +37,7 @@ export default function WhyCardless() {
           {/* Left Column: Narrative + Benefits */}
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <p className="text-sm font-medium text-[#0284C7] mb-3">
+              <p className="text-sm font-medium text-[#0E7490] mb-3">
                 Economics of Cardless Gaming
               </p>
               <h2
@@ -53,7 +53,7 @@ export default function WhyCardless() {
               {/* Key Revenue Callout */}
               <div className="rounded-xl bg-[#F5F7FA] border border-slate-200 p-6 mb-10">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                  <div className="font-mono tabular-nums text-4xl font-semibold text-[#0284C7] shrink-0">
+                  <div className="font-mono tabular-nums text-4xl font-semibold text-[#0E7490] shrink-0">
                     +30%
                   </div>
                   <p className="text-sm md:text-[15px] text-[#334155] leading-relaxed">
@@ -70,7 +70,7 @@ export default function WhyCardless() {
                   key={benefit}
                   className="flex items-start gap-3 py-4 border-b border-slate-200 text-sm md:text-[15px] text-[#334155]"
                 >
-                  <Check className="w-4 h-4 text-[#0284C7] shrink-0 mt-1" strokeWidth={2.2} />
+                  <Check className="w-4 h-4 text-[#0E7490] shrink-0 mt-1" strokeWidth={2.2} />
                   <span>{benefit}</span>
                 </li>
               ))}
@@ -112,7 +112,7 @@ export default function WhyCardless() {
                       const val = e.target.value === '' ? 0 : Math.max(0, parseInt(e.target.value, 10) || 0);
                       setCardsPerMonth(val);
                     }}
-                    className="w-full h-12 rounded-lg bg-white border border-slate-300 px-4 font-mono tabular-nums text-xl font-semibold text-[#0F172A] focus:border-[#0284C7] transition-colors"
+                    className="w-full h-12 rounded-lg bg-white border border-slate-300 px-4 font-mono tabular-nums text-xl font-semibold text-[#0F172A] focus:border-[#0E7490] transition-colors"
                   />
 
                   <div className="mt-5 mb-3">
@@ -138,7 +138,7 @@ export default function WhyCardless() {
                           onClick={() => setCardsPerMonth(preset)}
                           className={`px-3 py-1.5 rounded-md font-mono tabular-nums text-xs font-medium transition-colors duration-150 ${
                             active
-                              ? 'bg-[#0284C7] text-white'
+                              ? 'bg-[#0E7490] text-white'
                               : 'bg-white border border-slate-200 text-[#475569] hover:border-slate-300 hover:text-[#0F172A]'
                           }`}
                         >
@@ -164,7 +164,7 @@ export default function WhyCardless() {
                   <div className="grid grid-cols-2 gap-6 mt-6 pt-5 border-t border-slate-200">
                     <div>
                       <div className="text-xs text-[#64748B]">Annual Savings</div>
-                      <div className="font-mono tabular-nums text-lg font-semibold text-[#0284C7] mt-1">
+                      <div className="font-mono tabular-nums text-lg font-semibold text-[#0E7490] mt-1">
                         ₹{annualSavings.toLocaleString('en-IN')}
                       </div>
                     </div>
@@ -183,7 +183,7 @@ export default function WhyCardless() {
                   href={claimHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors duration-200"
+                  className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0E7490] transition-colors duration-200"
                 >
                   Claim This Saving on WhatsApp
                   <ArrowRight className="w-4 h-4" />

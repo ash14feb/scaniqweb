@@ -45,7 +45,7 @@ export default function Services() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left: Editorial Header + Service Photography */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="text-sm font-medium text-[#0284C7] mb-3">
+            <p className="text-sm font-medium text-[#0E7490] mb-3">
               End-to-End Lifecycle Support
             </p>
             <h2
@@ -74,7 +74,7 @@ export default function Services() {
                 key={service.number}
                 className="grid sm:grid-cols-12 gap-3 sm:gap-6 py-7 border-b border-slate-200 items-baseline"
               >
-                <div className="sm:col-span-2 font-mono tabular-nums text-xs font-medium text-[#0284C7]">
+                <div className="sm:col-span-2 font-mono tabular-nums text-xs font-medium text-[#0E7490]">
                   {service.number}.
                 </div>
                 <div className="sm:col-span-10">

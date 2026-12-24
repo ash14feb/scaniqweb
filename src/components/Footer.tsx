@@ -1,6 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { Linkedin, Instagram, Youtube, Mail, Phone, MapPin, Check } from 'lucide-react';
 import {
+  BRAND_LOGO_URL,
   LOCATION_DISPLAY,
   PHONE_DISPLAY,
   SALES_EMAIL,
@@ -30,9 +31,14 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <a
               href="#top"
-              className="font-display text-2xl font-bold tracking-[0.08em] text-[#0F172A] inline-block mb-4"
+              aria-label="SCANEX Arcade POS Solutions Home"
+              className="inline-block mb-4"
             >
-              SCAN<span className="text-[#0284C7]">EX</span>
+              <img
+                src={BRAND_LOGO_URL}
+                alt="SCANEX Arcade POS Solutions"
+                className="h-11 w-auto object-contain"
+              />
             </a>
             <p className="text-sm text-[#475569] leading-relaxed max-w-[36ch] mb-6">
               SCANEX Cashless Systems delivers Magic Eye Sense cardless arcade readers, AI-powered POS terminals, and offline-first FEC infrastructure across India.
@@ -43,7 +49,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SCANEX on LinkedIn"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0284C7] hover:border-slate-300 transition-colors"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0E7490] hover:border-slate-300 transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -52,7 +58,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SCANEX on Instagram"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0284C7] hover:border-slate-300 transition-colors"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0E7490] hover:border-slate-300 transition-colors"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -61,7 +67,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SCANEX on YouTube"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0284C7] hover:border-slate-300 transition-colors"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white border border-slate-200 text-[#475569] hover:text-[#0E7490] hover:border-slate-300 transition-colors"
               >
                 <Youtube className="w-4 h-4" />
               </a>
@@ -89,11 +95,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3.5 text-sm text-[#475569]">
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#0E7490] shrink-0 mt-0.5" />
                 <span>{LOCATION_DISPLAY}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#0284C7] shrink-0" />
+                <Phone className="w-4 h-4 text-[#0E7490] shrink-0" />
                 <a
                   href={`tel:${PHONE_DISPLAY.replace(/\s+/g, '')}`}
                   className="font-mono tabular-nums hover:text-[#0F172A] transition-colors"
@@ -102,7 +108,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#0284C7] shrink-0" />
+                <Mail className="w-4 h-4 text-[#0E7490] shrink-0" />
                 <a href={`mailto:${SALES_EMAIL}`} className="hover:text-[#0F172A] transition-colors">
                   {SALES_EMAIL}
                 </a>
@@ -132,11 +138,11 @@ export default function Footer() {
                     if (status !== 'idle') setStatus('idle');
                   }}
                   placeholder="you@arcade.com"
-                  className="flex-1 min-w-0 h-10 rounded-lg bg-white border border-slate-300 px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0284C7]"
+                  className="flex-1 min-w-0 h-10 rounded-lg bg-white border border-slate-300 px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0E7490]"
                 />
                 <button
                   type="submit"
-                  className="h-10 px-4 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors shrink-0"
+                  className="h-10 px-4 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0E7490] transition-colors shrink-0"
                 >
                   Join
                 </button>

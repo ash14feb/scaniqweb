@@ -40,7 +40,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#0F172A] overflow-x-hidden selection:bg-[#0284C7] selection:text-white">
+    <div className="min-h-screen bg-white text-[#0F172A] overflow-x-hidden selection:bg-[#0E7490] selection:text-white">
       <Header />
       <main>
         <Hero />

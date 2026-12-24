@@ -46,7 +46,7 @@ export default function POS() {
           {/* Left: ULTRA SMART POS Visual Stage */}
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <p className="text-sm font-medium text-[#0284C7] mb-3">
+              <p className="text-sm font-medium text-[#0E7490] mb-3">
                 ULTRA SMART POS
               </p>
               <h2
@@ -80,7 +80,7 @@ export default function POS() {
                     key={module.title}
                     className="flex items-start gap-4 py-6 border-b border-slate-200"
                   >
-                    <Icon className="w-5 h-5 text-[#0284C7] shrink-0 mt-1" strokeWidth={1.7} />
+                    <Icon className="w-5 h-5 text-[#0E7490] shrink-0 mt-1" strokeWidth={1.7} />
                     <div>
                       <h3 className="font-display text-lg font-semibold text-[#0F172A] mb-1">
                         {module.title}
@@ -107,7 +107,7 @@ export default function POS() {
                 href={quoteHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0E7490] text-white text-sm font-semibold hover:bg-[#0B5E75] transition-colors whitespace-nowrap shrink-0"
               >
                 Contact Sales
                 <ArrowRight className="w-4 h-4" />

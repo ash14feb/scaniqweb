@@ -3,9 +3,14 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    question: 'What is the SCANEX MagicEye Sense Card Reader?',
+    question: 'Which is the cheapest and best affordable gaming arcade POS card reader in India?',
     answer:
-      'SCANEX MagicEye Reader is the world’s first arcade card reader powered by intelligent Magic Eye Sense technology. It eliminates recurring physical RFID card expenses, works in both offline and online hybrid modes, supports wireless connectivity with optional single-head magnetic swipe, programmable LED color codes, and animated e-ticket counting.',
+      'SCANEX Mini is one of India’s most affordable gaming arcade POS card readers at ₹2,999 (MRP ₹3,999), offering fast RFID Game Start and full POS system integration. For LCD price and balance displays, SCANEX GFX is priced at ₹4,999 (MRP ₹5,999), and the flagship cardless SCANEX MagicEye™ reader with digital ticket reading is ₹6,500 (MRP ₹8,000).',
+  },
+  {
+    question: 'What is the difference between SCANEX Mini, SCANEX GFX, and SCANEX MagicEye™?',
+    answer:
+      'SCANEX Mini (₹2,999) includes RFID Game Start and POS System connectivity. SCANEX GFX (₹4,999) adds an LCD Price Display and LCD Balance Display. SCANEX MagicEye™ (₹6,500) includes everything in GFX plus a Digital Ticket Reader and Magic Eye Sense cardless offline gameplay to eliminate recurring RFID card costs.',
   },
   {
     question: 'How much can an arcade save in RFID card costs using SCANEX?',
@@ -18,14 +23,9 @@ const faqs = [
       'Yes. SCANEX features an offline-first cardless arcade architecture designed specifically for malls and basements with unreliable Wi-Fi. Gameplay, deductions, and ticket counters continue uninterrupted and sync automatically once connectivity returns.',
   },
   {
-    question: 'What is ULTRA SMART POS by SCANEX?',
+    question: 'Where is SCANEX Arcade POS Solutions located and how do I request a demo?',
     answer:
-      'ULTRA SMART POS is an AI-powered point-of-sale system built for Indian arcades and family entertainment centers (FECs). It combines recharge terminals, ticket redemption checkout, prize inventory tracking, automated financial reporting, multi-branch control, and customer loyalty campaigns in one streamlined interface.',
-  },
-  {
-    question: 'Where is SCANEX Cashless Systems located and how do I request a demo?',
-    answer:
-      'SCANEX Cashless Systems is headquartered in Bangalore, India, supporting 500+ installations with 99.9% uptime and 24/7 assistance. You can request a live demo or partnership directly on WhatsApp at +91 9986439557 or by emailing info@scanex.in.',
+      'SCANEX Cashless Systems is headquartered in Bangalore, India, supporting 500+ installations with 99.9% uptime and 24/7 assistance. You can request a live demo or bulk gaming zone pricing directly on WhatsApp at +91 9986439557 or by emailing info@scanex.in.',
   },
 ];
 
@@ -40,14 +40,14 @@ export default function FAQ() {
     >
       <div className="max-w-[960px] mx-auto px-6 md:px-10">
         <div className="mb-12">
-          <p className="text-sm font-medium text-[#0284C7] mb-3">
+          <p className="text-sm font-semibold text-[#0E7490] mb-3">
             Frequently Asked Questions
           </p>
           <h2
             id="faq-heading"
-            className="font-display text-3xl md:text-[40px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#0F172A]"
+            className="font-display text-3xl md:text-[40px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0F172A]"
           >
-            Answers for Arcade Owners & Partners
+            Pricing &amp; Setup Answers for Arcade Owners
           </h2>
         </div>
 
@@ -62,12 +62,12 @@ export default function FAQ() {
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   className="w-full py-6 flex items-center justify-between gap-6 text-left group cursor-pointer"
                 >
-                  <span className="font-display text-lg font-medium text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+                  <span className="font-display text-lg font-semibold text-[#0F172A] group-hover:text-[#0E7490] transition-colors">
                     {item.question}
                   </span>
                   <ChevronDown
                     className={`w-5 h-5 text-[#64748B] shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#0284C7]' : ''
+                      isOpen ? 'rotate-180 text-[#0E7490]' : ''
                     }`}
                   />
                 </button>

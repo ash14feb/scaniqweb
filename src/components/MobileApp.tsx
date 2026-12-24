@@ -8,7 +8,7 @@ import {
   ArrowRight,
   ExternalLink,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../lib/constants';
+import { BRAND_LOGO_URL, buildWhatsAppUrl } from '../lib/constants';
 
 type AppTab = 'overview' | 'machines' | 'tickets';
 
@@ -64,7 +64,7 @@ export default function MobileApp() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left: Capabilities Copy */}
           <div className="lg:col-span-6">
-            <p className="text-sm font-medium text-[#0284C7] mb-3">
+            <p className="text-sm font-medium text-[#0E7490] mb-3">
               Companion Mobile App
             </p>
             <h2
@@ -85,7 +85,7 @@ export default function MobileApp() {
                     key={item.title}
                     className="flex items-start gap-4 py-4 border-b border-slate-200"
                   >
-                    <Icon className="w-5 h-5 text-[#0284C7] shrink-0 mt-0.5" strokeWidth={1.7} />
+                    <Icon className="w-5 h-5 text-[#0E7490] shrink-0 mt-0.5" strokeWidth={1.7} />
                     <div>
                       <div className="text-sm md:text-[15px] font-semibold text-[#0F172A]">
                         {item.title}
@@ -104,7 +104,7 @@ export default function MobileApp() {
                 href={demoHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0E7490] transition-colors"
               >
                 Request App Demo
                 <ArrowRight className="w-4 h-4" />
@@ -126,9 +126,11 @@ export default function MobileApp() {
                 {/* Phone Top Bar */}
                 <div className="px-5 pt-5 pb-3 flex items-center justify-between bg-white border-b border-slate-200">
                   <div>
-                    <div className="font-display text-sm font-bold tracking-[0.06em] text-[#0F172A]">
-                      SCAN<span className="text-[#0284C7]">EX</span>
-                    </div>
+                    <img
+                      src={BRAND_LOGO_URL}
+                      alt="SCANEX"
+                      className="h-5 w-auto object-contain mb-0.5"
+                    />
                     <div className="text-[11px] text-[#64748B]">Indiranagar FEC · Sample Preview</div>
                   </div>
                   <div className="font-mono tabular-nums text-[11px] text-[#475569]">
@@ -169,7 +171,7 @@ export default function MobileApp() {
                         <div className="font-mono tabular-nums text-3xl font-semibold text-[#0F172A]">
                           ₹1,24,500
                         </div>
-                        <div className="text-xs font-semibold text-[#0284C7] mt-1.5">
+                        <div className="text-xs font-semibold text-[#0E7490] mt-1.5">
                           +28.4% vs last Saturday
                         </div>
                       </div>
@@ -201,7 +203,7 @@ export default function MobileApp() {
                               key={idx}
                               style={{ height: `${height}%` }}
                               className={`rounded-sm ${
-                                idx === 5 ? 'bg-[#0284C7]' : 'bg-slate-200'
+                                idx === 5 ? 'bg-[#0E7490]' : 'bg-slate-200'
                               }`}
                             />
                           ))}
@@ -225,7 +227,7 @@ export default function MobileApp() {
                               {row.plays} plays · {row.status}
                             </div>
                           </div>
-                          <div className="font-mono tabular-nums text-xs font-semibold text-[#0284C7]">
+                          <div className="font-mono tabular-nums text-xs font-semibold text-[#0E7490]">
                             {row.revenue}
                           </div>
                         </div>

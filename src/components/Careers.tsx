@@ -81,7 +81,7 @@ export default function Careers() {
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div className="max-w-[580px]">
-            <p className="text-sm font-medium text-[#0284C7] mb-3">
+            <p className="text-sm font-medium text-[#0E7490] mb-3">
               Careers at SCANEX
             </p>
             <h2
@@ -112,7 +112,7 @@ export default function Careers() {
               className="w-full py-6 md:py-7 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-left group hover:bg-[#F8FAFC] px-3 -mx-3 rounded-lg transition-colors cursor-pointer"
             >
               <div>
-                <h3 className="font-display text-xl font-semibold text-[#0F172A] group-hover:text-[#0284C7] transition-colors">
+                <h3 className="font-display text-xl font-semibold text-[#0F172A] group-hover:text-[#0E7490] transition-colors">
                   {job.title}
                 </h3>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#475569] mt-1.5">
@@ -128,7 +128,7 @@ export default function Careers() {
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] group-hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0">
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] group-hover:text-[#0E7490] transition-colors whitespace-nowrap shrink-0">
                 Apply Now
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </span>
@@ -164,7 +164,7 @@ export default function Careers() {
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="text-xs font-medium text-[#0284C7] mb-2">
+              <div className="text-xs font-medium text-[#0E7490] mb-2">
                 {selectedJob.department} · {selectedJob.location}
               </div>
               <h3
@@ -182,7 +182,7 @@ export default function Careers() {
 
               <div className="rounded-xl bg-[#F5F7FA] border border-slate-200 p-5 mb-4">
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#0284C7] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#0E7490] shrink-0 mt-0.5" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-[#0F172A] mb-1">
                       Email Your Resume
@@ -191,7 +191,7 @@ export default function Careers() {
                       Share your resume to{' '}
                       <a
                         href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application for ${selectedJob.title} (${selectedJob.id})`)}`}
-                        className="text-[#0284C7] font-medium hover:underline break-all"
+                        className="text-[#0E7490] font-medium hover:underline break-all"
                       >
                         {CAREERS_EMAIL}
                       </a>{' '}
@@ -202,7 +202,7 @@ export default function Careers() {
                     <button
                       type="button"
                       onClick={() => handleCopySubject(selectedJob)}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#334155] hover:text-[#0284C7] transition-colors cursor-pointer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[#334155] hover:text-[#0E7490] transition-colors cursor-pointer"
                     >
                       {copiedCode ? (
                         <>
@@ -223,7 +223,7 @@ export default function Careers() {
               <div className="flex flex-col sm:flex-row gap-3 mt-6">
                 <a
                   href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application for ${selectedJob.title} (${selectedJob.id})`)}`}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0284C7] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-[#0F172A] text-white text-sm font-semibold hover:bg-[#0E7490] transition-colors"
                 >
                   Open Email App
                 </a>

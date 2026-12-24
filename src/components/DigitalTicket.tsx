@@ -1,14 +1,16 @@
 import { ArrowLeft } from 'lucide-react';
 import ResilientImage from './ResilientImage';
-import { GENERATED_ASSETS } from '../lib/constants';
+import { BRAND_LOGO_URL, GENERATED_ASSETS } from '../lib/constants';
 
 export default function DigitalTicket() {
   return (
     <div className="min-h-screen bg-[#F5F7FA] flex flex-col items-center justify-center p-6 text-[#0F172A]">
       <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-7 md:p-8 text-center shadow-[0_12px_36px_rgba(15,23,42,0.06)]">
-        <div className="font-display text-sm font-bold tracking-[0.08em] text-[#0F172A] mb-5">
-          SCAN<span className="text-[#0284C7]">EX</span>
-        </div>
+        <img
+          src={BRAND_LOGO_URL}
+          alt="SCANEX Arcade POS Solutions"
+          className="h-8 w-auto mx-auto mb-5 object-contain"
+        />
 
         <h1 className="font-display text-3xl font-semibold tracking-[-0.02em] text-[#0F172A] mb-6">
           Your Ticket

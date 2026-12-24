@@ -60,7 +60,7 @@ export default function Features() {
     >
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
         <div className="max-w-[620px] mb-12 md:mb-14">
-          <p className="text-sm font-medium text-[#0284C7] mb-3">
+          <p className="text-sm font-medium text-[#0E7490] mb-3">
             Core Engineering
           </p>
           <h2
@@ -92,7 +92,7 @@ export default function Features() {
                     {feature.number}.
                   </span>
                   <Icon
-                    className={`${feature.featured ? 'w-6 h-6' : 'w-5 h-5'} text-[#0284C7]`}
+                    className={`${feature.featured ? 'w-6 h-6' : 'w-5 h-5'} text-[#0E7490]`}
                     strokeWidth={1.7}
                   />
                 </div>

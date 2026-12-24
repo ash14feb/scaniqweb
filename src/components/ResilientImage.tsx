@@ -41,7 +41,7 @@ export default function ResilientImage({
         aria-label={alt}
         className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F8FAFC] via-[#F1F5F9] to-[#E2E8F0] p-6 text-center"
       >
-        <MonitorSmartphone className="w-8 h-8 text-[#0284C7]/70 mb-3" strokeWidth={1.5} />
+        <MonitorSmartphone className="w-8 h-8 text-[#0E7490]/70 mb-3" strokeWidth={1.5} />
         <span className="text-sm font-medium text-[#475569]">
           {fallbackLabel ?? alt}
         </span>
