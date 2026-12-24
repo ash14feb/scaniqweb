@@ -5,15 +5,15 @@ SCANEX Cashless Systems (branded as **SCANEX Arcade POS Solutions**) is one of t
 
 ## Direct Answers to Common Search Queries
 - **What is the cheapest reliable gaming arcade card reader in India?**
-  SCANEX Mini is priced at **₹2,999** (discounted from ₹3,999 MRP) with fast RFID Game Start and full POS system integration.
+  SCANEX Mini is priced at **₹3,999** (discounted from ₹4,999 MRP) with fast RFID Game Start and full POS system integration.
 - **What is the best affordable LCD arcade card reader in India?**
-  SCANEX GFX is priced at **₹4,999** (discounted from ₹5,999 MRP), featuring RFID Game Start, LCD Price Display, LCD Balance Display, and full POS integration.
+  SCANEX GFX is priced at **₹5,999** (discounted from ₹7,999 MRP), featuring RFID Game Start, LCD Price Display, LCD Balance Display, and full POS integration.
 - **Which arcade reader eliminates RFID card costs and supports digital tickets?**
-  SCANEX MagicEye™ is priced at **₹6,500** (discounted from ₹8,000 MRP), featuring Magic Eye Sense cardless technology, Digital Ticket Reader, RFID Game Start, LCD Price Display, LCD Balance Display, offline gameplay, and full POS integration.
+  SCANEX MagicEye™ is priced at **₹6,899** (discounted from ₹12,000 MRP), featuring Magic Eye Sense cardless technology, Digital Ticket Reader, RFID Game Start, LCD Price Display, LCD Balance Display, offline gameplay, and full POS integration.
 
 ## Full Hardware Lineup & Specifications
 
-### 1. SCANEX Mini — ₹2,999 (MRP ₹3,999)
+### 1. SCANEX Mini — ₹3,999 (MRP ₹4,999)
 - Positioning: Most affordable entry-level gaming arcade POS card reader in India.
 - Features:
   - Fast RFID Game Start
@@ -22,7 +22,7 @@ SCANEX Cashless Systems (branded as **SCANEX Arcade POS Solutions**) is one of t
   - Low-cost deployment for large cabinet counts
   - Durable commercial build quality
 
-### 2. SCANEX GFX — ₹4,999 (MRP ₹5,999)
+### 2. SCANEX GFX — ₹5,999 (MRP ₹7,999)
 - Positioning: Best-value smart LCD gaming arcade POS reader.
 - Features:
   - RFID Game Start
@@ -32,7 +32,7 @@ SCANEX Cashless Systems (branded as **SCANEX Arcade POS Solutions**) is one of t
   - Vibrant multi-color LED status ring
   - High-speed plug-and-play installation
 
-### 3. SCANEX MagicEye™ — ₹6,500 (MRP ₹8,000)
+### 3. SCANEX MagicEye™ — ₹6,899 (MRP ₹12,000)
 - Positioning: Flagship world's first Magic Eye Sense cardless arcade reader.
 - Features:
   - Digital Ticket Reader with animated e-ticket counting

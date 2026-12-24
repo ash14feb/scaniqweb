@@ -7,7 +7,7 @@ import { GENERATED_ASSETS, HERO_BANNER_URL, buildWhatsAppUrl } from '../lib/cons
 const slides = [
   {
     src: HERO_BANNER_URL,
-    alt: 'SCANEX Three Smart Solutions: SCANEX Mini ₹2,999, SCANEX GFX ₹4,999, and SCANEX MagicEye ₹6,500 – Best Affordable Gaming Arcade POS Card Readers in India',
+    alt: 'SCANEX Three Smart Solutions: SCANEX Mini ₹3,999, SCANEX GFX ₹5,999, and SCANEX MagicEye ₹6,899 – Best Affordable Gaming Arcade POS Card Readers in India',
     label: 'Lineup & Pricing',
     fit: 'contain' as const,
     stageBg: 'bg-[#040614]',
@@ -36,7 +36,7 @@ const slides = [
 ];
 
 const proofMetrics = [
-  { value: '₹2,999', label: 'Starting reader price' },
+  { value: '₹3,999', label: 'Starting reader price' },
   { value: '500+', label: 'Installations across India' },
   { value: '99.9%', label: 'Operational uptime' },
   { value: '24/7', label: 'Technical & AMC support' },
@@ -61,7 +61,7 @@ export default function Hero() {
   }, []);
 
   const demoHref = buildWhatsAppUrl(
-    'Hello SCANEX, I would like a demo and best price quote for your gaming arcade POS card readers (Mini ₹2,999 / GFX ₹4,999 / MagicEye ₹6,500).'
+    'Hello SCANEX, I would like a demo and best price quote for your gaming arcade POS card readers (Mini ₹3,999 / GFX ₹5,999 / MagicEye ₹6,899).'
   );
   const partnerHref = buildWhatsAppUrl(
     'Hello SCANEX, I am interested in becoming a distribution or integration partner.'
@@ -154,7 +154,7 @@ export default function Hero() {
             </h1>
             <p className="text-base md:text-lg text-[#475569] leading-relaxed max-w-[60ch]">
               Upgrade any gaming zone or FEC starting at{' '}
-              <span className="font-mono tabular-nums font-semibold text-[#0F172A]">₹2,999</span>. Choose SCANEX Mini, GFX, or the world’s first Magic Eye Sense cardless reader to save{' '}
+              <span className="font-mono tabular-nums font-semibold text-[#0F172A]">₹3,999</span>. Choose SCANEX Mini, GFX, or the world’s first Magic Eye Sense cardless reader to save{' '}
               <span className="font-mono tabular-nums font-semibold text-[#0F172A]">₹1 Lakh+</span> in RFID card costs.
             </p>
           </div>

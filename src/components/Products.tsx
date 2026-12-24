@@ -24,8 +24,8 @@ const products: ProductItem[] = [
     name: 'SCANEX Mini',
     category: 'readers',
     categoryLabel: 'Most Affordable Reader',
-    price: '₹2,999',
-    originalPrice: '₹3,999',
+    price: '₹3,999',
+    originalPrice: '₹4,999',
     image: 'https://i.ibb.co/GfvPv6TR/Scaniq-Mini.jpg',
     description:
       'India’s cheapest reliable gaming arcade POS reader with illuminated tap-to-play ring and fast RFID game start.',
@@ -43,8 +43,8 @@ const products: ProductItem[] = [
     name: 'SCANEX GFX',
     category: 'readers',
     categoryLabel: 'Smart LCD Reader',
-    price: '₹4,999',
-    originalPrice: '₹5,999',
+    price: '₹5,999',
+    originalPrice: '₹7,999',
     image: 'https://i.ibb.co/mrCQmVxf/Scan-IQMINI.png',
     description:
       'Best-value LCD gaming arcade POS reader featuring live price and balance displays with vibrant LED feedback.',
@@ -62,8 +62,8 @@ const products: ProductItem[] = [
     name: 'SCANEX MagicEye™',
     category: 'readers',
     categoryLabel: 'Flagship Cardless Reader',
-    price: '₹6,500',
-    originalPrice: '₹8,000',
+    price: '₹6,899',
+    originalPrice: '₹12,000',
     image: 'https://i.ibb.co/rGncy7CM/Whats-App-Image-2026-03-04-at-12-00-14-AM.jpg',
     description:
       'World’s first Magic Eye Sense cardless reader with digital ticket reading, offline gameplay, and LCD displays.',
@@ -146,7 +146,7 @@ export default function Products() {
               Affordable Gaming Arcade POS Readers
             </h2>
             <p className="text-base text-[#475569]">
-              Compare India’s best-value cashless arcade readers from ₹2,999 to ₹6,500, built for high-footfall malls, gaming zones, and FECs.
+              Compare India’s best-value cashless arcade readers from ₹3,999 to ₹6,899, built for high-footfall malls, gaming zones, and FECs.
             </p>
           </div>
 

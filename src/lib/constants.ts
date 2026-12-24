@@ -15,7 +15,7 @@ export function buildWhatsAppUrl(message?: string): string {
 }
 
 export const BRAND_LOGO_URL = '/assets/aistudio/scannexlogo-removebg-preview_e7b827c2.png';
-export const HERO_BANNER_URL = '/assets/aistudio/WhatsApp_Image_2026-12-22_at_11.33.44_AM_dd5a5b0e.jpeg';
+export const HERO_BANNER_URL = '/assets/aistudio/Gemini_Generated_Image_32b48d1471f826ef_572ae468.png';
 
 export const GENERATED_ASSETS = {
   arcadeFloor: arcadeFloorImg,

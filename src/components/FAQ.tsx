@@ -5,12 +5,12 @@ const faqs = [
   {
     question: 'Which is the cheapest and best affordable gaming arcade POS card reader in India?',
     answer:
-      'SCANEX Mini is one of India’s most affordable gaming arcade POS card readers at ₹2,999 (MRP ₹3,999), offering fast RFID Game Start and full POS system integration. For LCD price and balance displays, SCANEX GFX is priced at ₹4,999 (MRP ₹5,999), and the flagship cardless SCANEX MagicEye™ reader with digital ticket reading is ₹6,500 (MRP ₹8,000).',
+      'SCANEX Mini is one of India’s most affordable gaming arcade POS card readers at ₹3,999 (MRP ₹4,999), offering fast RFID Game Start and full POS system integration. For LCD price and balance displays, SCANEX GFX is priced at ₹5,999 (MRP ₹7,999), and the flagship cardless SCANEX MagicEye™ reader with digital ticket reading is ₹6,899 (MRP ₹12,000).',
   },
   {
     question: 'What is the difference between SCANEX Mini, SCANEX GFX, and SCANEX MagicEye™?',
     answer:
-      'SCANEX Mini (₹2,999) includes RFID Game Start and POS System connectivity. SCANEX GFX (₹4,999) adds an LCD Price Display and LCD Balance Display. SCANEX MagicEye™ (₹6,500) includes everything in GFX plus a Digital Ticket Reader and Magic Eye Sense cardless offline gameplay to eliminate recurring RFID card costs.',
+      'SCANEX Mini (₹3,999) includes RFID Game Start and POS System connectivity. SCANEX GFX (₹5,999) adds an LCD Price Display and LCD Balance Display. SCANEX MagicEye™ (₹6,899) includes everything in GFX plus a Digital Ticket Reader and Magic Eye Sense cardless offline gameplay to eliminate recurring RFID card costs.',
   },
   {
     question: 'How much can an arcade save in RFID card costs using SCANEX?',
